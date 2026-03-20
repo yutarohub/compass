@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AnswerChoice {
+  YES
+  NO
+  NEUTRAL
+}
+
+model User {
+  id          String   @id @default(uuid()) @db.Uuid
+  email       String?  @unique
+  displayName String?
+  avatarUrl   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  pairsAsUser1 Pair[] @relation("PairUser1")
+  pairsAsUser2 Pair[] @relation("PairUser2")
+
+  answers Answer[]
+}
+
+model Pair {
+  id String @id @default(uuid()) @db.Uuid
+
+  // 招待コード制: 生成したコードを相手に渡し、参加します
+  inviteCode String @unique
+
+  user1Id String? @db.Uuid
+  user1   User?   @relation("PairUser1", fields: [user1Id], references: [id])
+
+  user2Id String? @db.Uuid
+  user2   User?   @relation("PairUser2", fields: [user2Id], references: [id])
+
+  createdAt DateTime @default(now())
+  joinedAt  DateTime?
+
+  questionsAnswered Answer[]
+
+  agreements Agreement[]
+}
+
+model Question {
+  id String @id @default(uuid()) @db.Uuid
+
+  chapterNumber Int
+  category       String
+  questionText   String
+
+  // Gottmanチップ（任意の文字列。後でUIに表示する用途を想定）
+  gottmanChip String
+
+  createdAt DateTime @default(now())
+
+  answers Answer[]
+
+  agreements Agreement[]
+}
+
+model Answer {
+  id String @id @default(uuid()) @db.Uuid
+
+  pairId     String @db.Uuid
+  pair       Pair   @relation(fields: [pairId], references: [id])
+
+  userId     String @db.Uuid
+  user       User   @relation(fields: [userId], references: [id])
+
+  questionId String @db.Uuid
+  question   Question @relation(fields: [questionId], references: [id])
+
+  choice AnswerChoice
+
+  // 自由記述メモ
+  memo String? @db.Text
+
+  // Vetoフラグ
+  veto Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([pairId, questionId, userId])
+}
+
+model Agreement {
+  id String @id @default(uuid()) @db.Uuid
+
+  pairId     String @db.Uuid
+  pair       Pair   @relation(fields: [pairId], references: [id])
+
+  questionId String @db.Uuid
+  question   Question @relation(fields: [questionId], references: [id])
+
+  // 二人の合意事項（自由記述）
+  text String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([pairId, questionId])
+}
+

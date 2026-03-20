@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* shadcn/ui の CSS 変数（最小構成）互換 */
+@layer base {
+  :root {
+    /* warm beige + muted blue */
+    --background: 36 40% 96%;
+    --foreground: 222.2 24% 14%;
+
+    --card: 36 40% 99%;
+    --card-foreground: 222.2 24% 14%;
+
+    --popover: 36 40% 99%;
+    --popover-foreground: 222.2 24% 14%;
+
+    --primary: 205 55% 52%;
+    --primary-foreground: 36 40% 98%;
+
+    --secondary: 200 35% 92%;
+    --secondary-foreground: 222.2 24% 14%;
+
+    --muted: 200 25% 92%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 35 65% 88%;
+    --accent-foreground: 222.2 24% 14%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 36 40% 98%;
+
+    --border: 205 35% 85%;
+    --input: 205 35% 85%;
+    --ring: 205 55% 52%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222.2 34% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 34% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 34% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 205 55% 65%;
+    --primary-foreground: 222.2 34% 8%;
+
+    --secondary: 210 30% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 210 30% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 35 55% 35%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 222.2 34% 8%;
+
+    --border: 210 25% 25%;
+    --input: 210 25% 25%;
+    --ring: 205 55% 65%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
